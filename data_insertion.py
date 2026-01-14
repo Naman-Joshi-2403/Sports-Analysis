@@ -1,5 +1,4 @@
 import requests
-from config import api_key
 import json
 from sqlalchemy import create_engine, Float, String, Integer, DateTime, TypeDecorator, BIGINT
 import pandas as pd 
