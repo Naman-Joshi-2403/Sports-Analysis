@@ -20,7 +20,6 @@ Sports-Analysis/
 │
 ├── app.py                  # Streamlit dashboard (single script)
 ├── data_insertion.py       # API → SQL data ingestion pipeline
-├── sql_querys.py           # Raw SQL queries (reference)
 ├── dev.env                 # Environment variables (DB & API configs)
 ├── requirements.txt        # Python dependencies
 └── README.md               # Project documentation
