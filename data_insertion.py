@@ -20,7 +20,7 @@ engine = create_engine(f'mysql+pymysql://{DB_USER}:{DB_PASSWORD}@localhost/{DB_N
 def get_api_data(api_url):
     url = api_url
     headers = {"accept": "application/json"}
-    params = {"api_key": api_key}
+    params = {"api_key": SPORTSRADAR_API_KEY}
     try:
         response = requests.get(url, headers=headers, params=params)
         return response.json()
