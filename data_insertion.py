@@ -3,8 +3,20 @@ from config import api_key
 import json
 from sqlalchemy import create_engine, Float, String, Integer, DateTime, TypeDecorator, BIGINT
 import pandas as pd 
+from dotenv import load_dotenv
+import os
 
-engine = create_engine('mysql+pymysql://root:root@localhost/sports_analysis')
+
+load_dotenv('dev.env')
+DB_HOST = os.getenv("DB_HOST")
+DB_USER = os.getenv("DB_USER")
+DB_PASSWORD = os.getenv("DB_PASSWORD")
+DB_NAME = os.getenv("DB_NAME")
+
+SPORTSRADAR_API_URL=os.getenv('SPORTSRADAR_API_URL')
+SPORTSRADAR_API_KEY = os.getenv("SPORTSRADAR_API_KEY")
+
+engine = create_engine(f'mysql+pymysql://{DB_USER}:{DB_PASSWORD}@localhost/{DB_NAME}')
 
 def get_api_data(api_url):
     url = api_url
@@ -17,7 +29,7 @@ def get_api_data(api_url):
         return {"error": str(e)}
 
 ################ Complex Data #####################
-complex_data = get_api_data('https://api.sportradar.com/tennis/trial/v3/en/complexes.json').get('complexes')
+complex_data = get_api_data(f'{SPORTSRADAR_API_URL}/complexes.json').get('complexes')
 
 final_complex_table_data = []
 final_venue_table_data = []
@@ -72,7 +84,7 @@ venue_table_df.to_sql(
 )
 
 ##############  Compitition Data #####################
-compitition_data = get_api_data('https://api.sportradar.com/tennis/trial/v3/en/competitions.json').get('competitions')
+compitition_data = get_api_data('{SPORTSRADAR_API_URL}/competitions.json').get('competitions')
 
 final_catagory_table_data = []
 final_compitition_table_data = []
@@ -127,7 +139,7 @@ final_compitition_df.to_sql(
 
 
 ################## Ranking Data ###################
-ranking_data = get_api_data('https://api.sportradar.com/tennis/trial/v3/en/double_competitors_rankings.json').get('rankings')
+ranking_data = get_api_data('{SPORTSRADAR_API_URL}/double_competitors_rankings.json').get('rankings')
 
 final_competitors_data = []
 final_competitors_ranking_data = []
