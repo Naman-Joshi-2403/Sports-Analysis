@@ -83,7 +83,8 @@ venue_table_df.to_sql(
 )
 
 ##############  Compitition Data #####################
-compitition_data = get_api_data('{SPORTSRADAR_API_URL}/competitions.json').get('competitions')
+compitition_data = get_api_data(f'{SPORTSRADAR_API_URL}/competitions.json').get('competitions')
+
 
 final_catagory_table_data = []
 final_compitition_table_data = []
@@ -93,8 +94,8 @@ for data in compitition_data:
         'competition_id' : data['id'] ,
         'competition_name' : data['name'] ,
         'parent_id' : data.get('parent_id', '') ,
-        'type' : data['type'] ,
-        'gender' : data['gender'] ,
+        'type' : data.get('type', ''),
+        'gender' : data.get('gender', ''),
         'category_id' : data['category']['id'],
     }
     catagory_data = {
@@ -138,7 +139,7 @@ final_compitition_df.to_sql(
 
 
 ################## Ranking Data ###################
-ranking_data = get_api_data('{SPORTSRADAR_API_URL}/double_competitors_rankings.json').get('rankings')
+ranking_data = get_api_data(f'{SPORTSRADAR_API_URL}/double_competitors_rankings.json').get('rankings')
 
 final_competitors_data = []
 final_competitors_ranking_data = []

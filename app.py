@@ -10,20 +10,13 @@ DB_HOST = os.getenv("DB_HOST")
 DB_USER = os.getenv("DB_USER")
 DB_PASSWORD = os.getenv("DB_PASSWORD")
 DB_NAME = os.getenv("DB_NAME")
-
-SPORTSRADAR_API_KEY = os.getenv("SPORTSRADAR_API_KEY")
-
-# --------------------------------------------------
-# PAGE CONFIG
-# --------------------------------------------------
+########## Page COnfig ####################
 st.set_page_config(
     page_title="Tennis Sports Analytics",
-    layout="wide"
+    layout="wide" 
 )
 
-# --------------------------------------------------
-# DATABASE CONNECTION
-# --------------------------------------------------
+########### Database Connection #########
 def get_connection():
     return pymysql.connect(
         host=DB_HOST,
@@ -32,9 +25,7 @@ def get_connection():
         database=DB_NAME
     )
 
-# --------------------------------------------------
-# SIDEBAR MENU
-# --------------------------------------------------
+########### Sidebar Menue ############
 with st.sidebar:
     selected = option_menu(
         "🎾 Tennis Analytics",
@@ -43,9 +34,7 @@ with st.sidebar:
         default_index=0
     )
 
-# ==================================================
-# 🏠 OVERVIEW
-# ==================================================
+################# 🏠 OVERVIEW #####################
 if selected == "Overview":
     st.title("🏠 Tennis Sports Analytics Dashboard")
     conn = get_connection()
@@ -69,9 +58,8 @@ if selected == "Overview":
     """, conn)
     st.bar_chart(type_df.set_index("type"))
 
-# ==================================================
-# 🏆 COMPETITIONS
-# ==================================================
+
+################ 🏆 COMPETITIONS ##################
 elif selected == "Competitions":
     st.title("🏆 Competitions Analysis")
     conn = get_connection()
@@ -106,9 +94,7 @@ elif selected == "Competitions":
 
     st.dataframe(df, use_container_width=True)
 
-# ==================================================
-# 🏟 VENUES
-# ==================================================
+############# 🏟 VENUES #####################
 elif selected == "Venues":
     st.title("🏟 Venues & Complexes")
     conn = get_connection()
@@ -137,9 +123,8 @@ elif selected == "Venues":
 
     st.dataframe(df, use_container_width=True)
 
-# ==================================================
-# 👥 COMPETITORS
-# ==================================================
+
+################# 👥 COMPETITORS ##################
 elif selected == "Competitors":
     st.title("👥 Competitor Rankings")
     conn = get_connection()
@@ -174,9 +159,7 @@ elif selected == "Competitors":
 
     st.dataframe(df, use_container_width=True)
 
-# ==================================================
-# 🌍 COUNTRY ANALYSIS
-# ==================================================
+############# 🌍 COUNTRY ANALYSIS ###################
 elif selected == "Country Analysis":
     st.title("🌍 Country-Wise Analysis")
     conn = get_connection()
